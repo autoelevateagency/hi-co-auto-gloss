@@ -2,18 +2,23 @@
   .site-nav {
     position: fixed;
     inset: 0;
+    z-index: 55;
+    width: 100vw;
+    height: 100dvh;
     background: var(--ob);
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transition: opacity 0.3s, visibility 0.3s;
   }
 
   .site-nav.o {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
   }
 
   .site-nav ul {
@@ -34,7 +39,7 @@
   .mb {
     display: block;
     position: relative;
-    z-index: 60;
+    z-index: 70;
   }
 
   .mb.o span:first-child {
@@ -57,50 +62,57 @@
     width: 100%;
   }
 
-  .s1,
-  .s2 {
+  .svc-list {
     grid-template-columns: 1fr;
-    margin-left: 0;
+    border-bottom: 0;
   }
 
-  .s2 .ph,
-  .s2 .t {
-    order: 0;
+  .svc {
+    padding: 36px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(24, 35, 50, 0.14);
   }
 
-  .s2 .ph {
-    aspect-ratio: 4 / 5;
+  .svc:last-child {
+    border-bottom: 0;
   }
 
-  .s3 .ph {
-    aspect-ratio: 4 / 5;
+  .svc-pop {
+    margin: 0 calc(-1 * var(--pad));
+    padding-left: var(--pad);
+    padding-right: var(--pad);
   }
 
-  .s3 .t {
-    margin-top: -60px;
+  .extras-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
   }
 
-  .sv .btn {
-    width: 100%;
+  .extras-grid {
+    grid-template-columns: 1fr;
   }
 
-  #brand .ph {
-    position: relative;
-    left: 0;
-    top: 0;
-    transform: none;
-    width: 70%;
-    margin: 0 0 -18vw auto;
-    aspect-ratio: 1;
+  .extra {
+    padding: 28px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(24, 35, 50, 0.14);
+  }
+
+  .extra:last-child {
+    border-bottom: 0;
+  }
+
+  .svc-tr {
+    font-size: 14px;
+  }
+
+  .contacts-list a {
+    font-size: 15px;
   }
 
   .g {
     grid-auto-rows: 34vw;
-  }
-
-  .a {
-    grid-column: 1 / 13;
-    grid-row: auto / span 2;
   }
 
   .b,
@@ -115,9 +127,12 @@
   }
 
   .e,
-  .h2,
+  .h2 {
+    display: none;
+  }
+
   .i {
-    grid-column: span 6;
+    grid-column: 1 / 13;
     grid-row: auto / span 2;
   }
 

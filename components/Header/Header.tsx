@@ -2,10 +2,11 @@
 
 import { useEffect, type ReactElement } from "react";
 
+import { BookCallButton } from "@/components/BookCallButton/BookCallButton";
 import { Logo } from "@/components/Logo/Logo";
 import { useLocale } from "@/context/LocaleContext";
 import { useUi } from "@/context/UiContext";
-import { NAV_ITEMS, SITE, type NavItemId } from "@/data/site";
+import { NAV_ITEMS, type NavItemId } from "@/data/site";
 import { useActiveSection } from "@/lib/hooks/useActiveSection";
 import { useBodyScrollLock } from "@/lib/hooks/useBodyScrollLock";
 import { useHeaderScroll } from "@/lib/hooks/useHeaderScroll";
@@ -25,6 +26,7 @@ export const Header = (): ReactElement => {
     setMenuOpen,
     toggleMenu,
     isHeaderScrolled,
+    isHeaderHidden,
     activeSection,
   } = useUi();
 
@@ -44,7 +46,10 @@ export const Header = (): ReactElement => {
   }, [setMenuOpen]);
 
   return (
-    <header id="top" className={`site-header${isHeaderScrolled ? " sc" : ""}`}>
+    <header
+      id="top"
+      className={`site-header${isHeaderScrolled ? " sc" : ""}${isHeaderHidden ? " hd" : ""}`}
+    >
       <Logo />
       <button
         type="button"
@@ -73,15 +78,10 @@ export const Header = (): ReactElement => {
             </li>
           ))}
           <li>
-            <a
-              className="btn p"
-              href={SITE.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <BookCallButton
+              label={dictionary.nav.bookNow}
               onClick={() => setMenuOpen(false)}
-            >
-              {dictionary.nav.bookNow}
-            </a>
+            />
           </li>
         </ul>
       </nav>

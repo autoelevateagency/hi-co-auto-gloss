@@ -1,5 +1,26 @@
 export type Locale = "EN" | "UR";
 
+type ServicePackageCopy = {
+  title: string;
+  copy: string;
+  book: string;
+  bestFor: string;
+  steamNote?: string;
+  includedLabels: {
+    whatsIncluded?: string;
+    exterior?: string;
+    interior?: string;
+  };
+};
+
+type ExtraCopy = {
+  title: string;
+  priceLabel: string;
+  copy: string;
+  note?: string;
+  benefits: ReadonlyArray<string>;
+};
+
 type Dictionary = {
   meta: {
     title: string;
@@ -39,23 +60,25 @@ type Dictionary = {
     title: string;
     priceFrom: string;
     priceNote: string;
-    exterior: {
-      title: string;
-      copy: string;
-      enquire: string;
-      photoLabel: string;
+    mobileBadge: string;
+    popularBadge: string;
+    vehicleHeading: string;
+    priceHeading: string;
+    bestForLabel: string;
+    vehicles: {
+      hatch: string;
+      suv: string;
+      ute: string;
     };
-    interior: {
+    exterior: ServicePackageCopy;
+    interior: ServicePackageCopy;
+    full: ServicePackageCopy;
+    extras: {
+      label: string;
       title: string;
       copy: string;
-      enquire: string;
-      photoLabel: string;
-    };
-    full: {
-      title: string;
-      copy: string;
-      enquire: string;
-      photoLabel: string;
+      ceramic: ExtraCopy;
+      headlight: ExtraCopy;
     };
   };
   statement: {
@@ -72,7 +95,6 @@ type Dictionary = {
     noteLink: string;
     noteAfter: string;
     tiles: {
-      a: string;
       b: string;
       c: string;
       d: string;
@@ -99,11 +121,13 @@ type Dictionary = {
     bookCta: string;
     enquireCta: string;
     where: string;
+    contactsHeading: string;
   };
   footer: {
     blurb: string;
     servicesHeading: string;
     locationHeading: string;
+    contactsHeading: string;
     bookLink: string;
     copyright: string;
     metaLine: string;
@@ -115,7 +139,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     meta: {
       title: "HI-CO Auto Gloss | Premium Mobile Car Detailing Sydney, NSW",
       description:
-        "HI-CO Auto Gloss is a premium mobile car detailing service in Sydney, NSW. Exterior detail from $70, interior steam detail from $100, full detail from $220. Book via Instagram.",
+        "HI-CO Auto Gloss is a premium mobile car detailing service in Sydney, NSW. Exterior detail from $90, interior steam detail from $150, full detail from $220. Call Isaiah or Howard to book.",
       ogTitle: "HI-CO Auto Gloss | Mobile Car Detailing Sydney",
       ogDescription:
         "Elevating your car's finish. Premium mobile detailing across Sydney, NSW.",
@@ -150,25 +174,80 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     services: {
       label: "What we do",
       title: "Precision in every detail.",
-      priceFrom: "from $",
-      priceNote: "AUD · starting price",
+      priceFrom: "From",
+      priceNote: "AUD",
+      mobileBadge: "Mobile",
+      popularBadge: "Most popular",
+      vehicleHeading: "Vehicle",
+      priceHeading: "Price",
+      bestForLabel: "Best for",
+      vehicles: {
+        hatch: "Hatchback / Sedan / Coupe",
+        suv: "SUV / 4WD",
+        ute: "Ute",
+      },
       exterior: {
         title: "Exterior Detail",
-        copy: "Exterior-focused vehicle detailing designed to refresh your vehicle’s appearance.",
-        enquire: "Enquire about exterior",
-        photoLabel: "Photo: exterior finish",
+        copy: "A thorough exterior detail that removes everyday dirt, road grime and surface contaminants while restoring shine and gloss.",
+        book: "Book Exterior Detail",
+        bestFor:
+          "Maintaining your vehicle's exterior cleanliness, shine and appearance.",
+        includedLabels: {
+          whatsIncluded: "What's included",
+        },
       },
       interior: {
         title: "Interior Detail + Steam",
-        copy: "Interior detailing with steam cleaning to refresh your vehicle’s cabin.",
-        enquire: "Enquire about interior",
-        photoLabel: "Photo: interior steam clean",
+        copy: "A full interior refresh with targeted steam cleaning. We pay close attention to the areas most details skip.",
+        book: "Book Interior Detail + Steam",
+        bestFor:
+          "Everyday dirt, dust, food crumbs, interior grime and general wear from regular use.",
+        steamNote:
+          "Steam cleaning is performed only on suitable materials and surfaces. Extensive stain removal and heavily soiled interiors may require additional services.",
+        includedLabels: {
+          whatsIncluded: "What's included",
+        },
       },
       full: {
         title: "Full Detail",
-        copy: "Complete interior and exterior detailing in one comprehensive service.",
-        enquire: "Enquire about full detail",
-        photoLabel: "Photo: full vehicle, wide crop",
+        copy: "The complete HI-CO treatment: our exterior detail combined with a thorough interior clean and targeted steam cleaning.",
+        book: "Book Full Detail",
+        bestFor:
+          "Pre-sale preparation, special occasions and a comprehensive vehicle refresh.",
+        includedLabels: {
+          exterior: "Exterior",
+          interior: "Interior",
+        },
+      },
+      extras: {
+        label: "02 / Additional services",
+        title: "Optional upgrades.",
+        copy: "Add either of these to any package. Both are priced up front, so the quote you receive is the price you pay.",
+        ceramic: {
+          title: "Ceramic Sealant Spray",
+          priceLabel: "From $40",
+          copy: "An optional upgrade to our standard gloss sealant. A ceramic-based spray that adds a protective layer and deepens the finish.",
+          note: "Pricing depends on vehicle size. This is a spray sealant upgrade, not a permanent professional ceramic coating.",
+          benefits: [
+            "Enhanced exterior gloss and shine",
+            "Improved water-repellent properties",
+            "Added protection against environmental contaminants",
+            "Easier maintenance washing",
+            "A smooth, glossy finish",
+          ],
+        },
+        headlight: {
+          title: "Headlight Restoration",
+          priceLabel: "$100 per pair",
+          copy: "Headlights cloud, fade and yellow with exposure. We restore clarity so the front of the car looks as sharp as the rest of it.",
+          note: "Results depend on the existing condition of the headlights.",
+          benefits: [
+            "Improved headlight clarity",
+            "Reduced yellowing and cloudiness",
+            "Improved exterior appearance",
+            "A cleaner, more refreshed finish",
+          ],
+        },
       },
     },
     statement: {
@@ -181,11 +260,10 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     work: {
       label: "Selected work",
       title: "The results speak for themselves.",
-      noteBefore: "These tiles are ready for HI-CO’s own photography. See the latest real work on ",
+      noteBefore: "More from recent HI-CO details — follow the latest work on ",
       noteLink: "Instagram @hicoautogloss",
       noteAfter: ".",
       tiles: {
-        a: "Customer vehicle, exterior",
         b: "Interior: leather seats",
         c: "Carpets and floor mats",
         d: "Snow foam wash",
@@ -217,16 +295,18 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     book: {
       label: "Location & booking",
       title: "Your next detail starts here.",
-      copy: "Ready to elevate your vehicle’s finish? Get in touch with HI-CO Auto Gloss to arrange your next detailing service.",
-      bookCta: "Book via Instagram",
+      copy: "Ready to elevate your vehicle’s finish? Call Isaiah or Howard to arrange your next detailing service.",
+      bookCta: "Call to book",
       enquireCta: "Enquire now",
       where: "Mobile service · Sydney, NSW, Australia",
+      contactsHeading: "Call to book",
     },
     footer: {
       blurb: "Premium mobile car detailing across Sydney, NSW.",
       servicesHeading: "Services",
       locationHeading: "Sydney, NSW",
-      bookLink: "Book via Instagram",
+      contactsHeading: "Contact",
+      bookLink: "Call to book",
       copyright: "HI-CO Auto Gloss. All rights reserved.",
       metaLine: "Mobile Detailing · Interior & Exterior",
     },
@@ -235,7 +315,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     meta: {
       title: "HI-CO Auto Gloss | سڈنی میں پریمیم موبائل کار ڈیٹیلنگ",
       description:
-        "HI-CO Auto Gloss سڈنی، NSW میں پریمیم موبائل کار ڈیٹیلنگ سروس ہے۔ بیرونی ڈیٹیل $70 سے، اندرونی اسٹیم ڈیٹیل $100 سے، مکمل ڈیٹیل $220 سے۔ Instagram پر بک کریں۔",
+        "HI-CO Auto Gloss سڈنی، NSW میں پریمیم موبائل کار ڈیٹیلنگ سروس ہے۔ بیرونی ڈیٹیل $90 سے، اندرونی اسٹیم ڈیٹیل $150 سے، مکمل ڈیٹیل $220 سے۔ Isaiah یا Howard کو کال کریں۔",
       ogTitle: "HI-CO Auto Gloss | سڈنی موبائل کار ڈیٹیلنگ",
       ogDescription:
         "آپ کی گاڑی کی فنش کو بلند کرنا۔ سڈنی، NSW میں پریمیم موبائل ڈیٹیلنگ۔",
@@ -270,25 +350,78 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     services: {
       label: "ہم کیا کرتے ہیں",
       title: "ہر تفصیل میں درستگی۔",
-      priceFrom: "سے $",
-      priceNote: "AUD · شروع قیمت",
+      priceFrom: "سے",
+      priceNote: "AUD",
+      mobileBadge: "موبائل",
+      popularBadge: "سب سے مقبول",
+      vehicleHeading: "گاڑی",
+      priceHeading: "قیمت",
+      bestForLabel: "بہترین لیے",
+      vehicles: {
+        hatch: "ہیچ بیک / سیڈان / کوپے",
+        suv: "SUV / 4WD",
+        ute: "یوٹ",
+      },
       exterior: {
         title: "بیرونی ڈیٹیل",
-        copy: "بیرونی فوکس والی گاڑی کی ڈیٹیلنگ جو ظاہری شکل تازہ کرتی ہے۔",
-        enquire: "بیرونی کے بارے میں پوچھیں",
-        photoLabel: "فوٹو: بیرونی فنش",
+        copy: "ایک مکمل بیرونی ڈیٹیل جو روزمرہ کی گندگی، سڑک کی میل اور سطح کے آلودگی ہٹاتی ہے اور چمک بحال کرتی ہے۔",
+        book: "بیرونی ڈیٹیل بک کریں",
+        bestFor: "گاڑی کی بیرونی صفائی، چمک اور ظاہری شکل برقرار رکھنے کے لیے۔",
+        includedLabels: {
+          whatsIncluded: "کیا شامل ہے",
+        },
       },
       interior: {
         title: "اندرونی ڈیٹیل + اسٹیم",
-        copy: "اسٹیم کلیننگ کے ساتھ اندرونی ڈیٹیلنگ جو کیبن کو تازہ کرتی ہے۔",
-        enquire: "اندرونی کے بارے میں پوچھیں",
-        photoLabel: "فوٹو: اندرونی اسٹیم کلین",
+        copy: "ٹارگٹڈ اسٹیم کلیننگ کے ساتھ مکمل اندرونی ریفریش۔ ہم ان حصوں پر خاص توجہ دیتے ہیں جنہیں زیادہ تر ڈیٹیلز چھوڑ دیتے ہیں۔",
+        book: "اندرونی ڈیٹیل + اسٹیم بک کریں",
+        bestFor:
+          "روزمرہ کی گندگی، دھول، کھانے کے ذرات، اندرونی میل اور عام استعمال کی ٹوٹ پھوٹ۔",
+        steamNote:
+          "اسٹیم کلیننگ صرف موزوں مواد اور سطحوں پر کی جاتی ہے۔ شدید داغ اور زیادہ گندی اندرونی جگہوں کے لیے اضافی سروسز درکار ہو سکتی ہیں۔",
+        includedLabels: {
+          whatsIncluded: "کیا شامل ہے",
+        },
       },
       full: {
         title: "مکمل ڈیٹیل",
-        copy: "ایک جامع سروس میں مکمل اندرونی اور بیرونی ڈیٹیلنگ۔",
-        enquire: "مکمل ڈیٹیل کے بارے میں پوچھیں",
-        photoLabel: "فوٹو: مکمل گاڑی، وسیع کراپ",
+        copy: "مکمل HI-CO ٹریٹمنٹ: ہماری بیرونی ڈیٹیل کے ساتھ مکمل اندرونی صفائی اور ٹارگٹڈ اسٹیم کلیننگ۔",
+        book: "مکمل ڈیٹیل بک کریں",
+        bestFor: "فروخت سے پہلے تیاری، خاص مواقع اور مکمل گاڑی ریفریش۔",
+        includedLabels: {
+          exterior: "بیرونی",
+          interior: "اندرونی",
+        },
+      },
+      extras: {
+        label: "02 / اضافی سروسز",
+        title: "اختیاری اپ گریڈز۔",
+        copy: "ان میں سے کوئی بھی کسی بھی پیکج میں شامل کریں۔ دونوں کی قیمت پہلے سے طے ہے، جو کوٹ آپ کو ملتا ہے وہی آپ ادا کرتے ہیں۔",
+        ceramic: {
+          title: "سیرامک سیلنٹ سپرے",
+          priceLabel: "$40 سے",
+          copy: "ہمارے معیاری گلاس سیلنٹ کا اختیاری اپ گریڈ۔ سیرامک بیسڈ سپرے جو حفاظتی تہہ بڑھاتا ہے اور فنش گہری کرتا ہے۔",
+          note: "قیمت گاڑی کے سائز پر منحصر ہے۔ یہ سپرے سیلنٹ اپ گریڈ ہے، مستقل پروفیشنل سیرامک کوٹنگ نہیں۔",
+          benefits: [
+            "بہتر بیرونی چمک",
+            "بہتر پانی روکنے والی خصوصیات",
+            "ماحولیاتی آلودگی سے اضافی حفاظت",
+            "آسان مینٹیننس واشنگ",
+            "ہموار، چمکدار فنش",
+          ],
+        },
+        headlight: {
+          title: "ہیڈ لائٹ ریسٹوریشن",
+          priceLabel: "$100 فی جوڑا",
+          copy: "ہیڈ لائٹس دھندلی، مدھم اور زرد ہو جاتی ہیں۔ ہم وضاحت بحال کرتے ہیں تاکہ گاڑی کا سامنا بھی باقی حصے جتنا تیز دکھے۔",
+          note: "نتائج ہیڈ لائٹس کی موجودہ حالت پر منحصر ہیں۔",
+          benefits: [
+            "بہتر ہیڈ لائٹ وضاحت",
+            "زرد پن اور دھندلاہٹ میں کمی",
+            "بہتر بیرونی ظاہری شکل",
+            "صاف، تازہ فنش",
+          ],
+        },
       },
     },
     statement: {
@@ -301,11 +434,10 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     work: {
       label: "منتخب کام",
       title: "نتائج خود بولتے ہیں۔",
-      noteBefore: "یہ ٹائلز HI-CO کی اپنی فوٹوگرافی کے لیے تیار ہیں۔ تازہ ترین کام دیکھیں ",
+      noteBefore: "حالیہ HI-CO ڈیٹیلز سے مزید — تازہ ترین کام دیکھیں ",
       noteLink: "Instagram @hicoautogloss",
       noteAfter: " پر۔",
       tiles: {
-        a: "کسٹمر گاڑی، بیرونی",
         b: "اندرونی: چمڑے کی سیٹیں",
         c: "قالین اور فلور میٹ",
         d: "سنو فوم واش",
@@ -337,16 +469,18 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     book: {
       label: "مقام اور بکنگ",
       title: "آپ کی اگلی ڈیٹیل یہاں سے شروع ہوتی ہے۔",
-      copy: "اپنی گاڑی کی فنش بلند کرنے کے لیے تیار ہیں؟ اپنی اگلی ڈیٹیلنگ سروس کے لیے HI-CO Auto Gloss سے رابطہ کریں۔",
-      bookCta: "Instagram پر بک کریں",
+      copy: "اپنی گاڑی کی فنش بلند کرنے کے لیے تیار ہیں؟ اپنی اگلی ڈیٹیلنگ سروس کے لیے Isaiah یا Howard کو کال کریں۔",
+      bookCta: "کال کر کے بک کریں",
       enquireCta: "اب پوچھیں",
       where: "موبائل سروس · سڈنی، NSW، آسٹریلیا",
+      contactsHeading: "بک کرنے کے لیے کال کریں",
     },
     footer: {
       blurb: "سڈنی، NSW میں پریمیم موبائل کار ڈیٹیلنگ۔",
       servicesHeading: "سروسز",
       locationHeading: "سڈنی، NSW",
-      bookLink: "Instagram پر بک کریں",
+      contactsHeading: "رابطہ",
+      bookLink: "کال کر کے بک کریں",
       copyright: "HI-CO Auto Gloss۔ جملہ حقوق محفوظ۔",
       metaLine: "موبائل ڈیٹیلنگ · اندرونی اور بیرونی",
     },

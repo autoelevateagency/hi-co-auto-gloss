@@ -2,9 +2,10 @@
 
 import type { ReactElement } from "react";
 
+import { BookCallButton } from "@/components/BookCallButton/BookCallButton";
 import { PhotoSlot } from "@/components/PhotoSlot/PhotoSlot";
 import { useLocale } from "@/context/LocaleContext";
-import { SITE } from "@/data/site";
+import { SECTION_MEDIA } from "@/data/site";
 
 export const Hero = (): ReactElement => {
   const { dictionary } = useLocale();
@@ -12,7 +13,7 @@ export const Hero = (): ReactElement => {
 
   return (
     <section id="hero" aria-label={t.ariaLabel}>
-      <PhotoSlot label={t.photoLabel} />
+      <PhotoSlot label={t.photoLabel} media={SECTION_MEDIA.hero} />
       <div className="loc">{t.location}</div>
       <div>
         <h1>
@@ -23,14 +24,7 @@ export const Hero = (): ReactElement => {
         <div className="hb">
           <p>{t.copy}</p>
           <div>
-            <a
-              className="btn p"
-              href={SITE.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.bookCta}
-            </a>
+            <BookCallButton label={t.bookCta} />
             <a className="btn s" href="#services">
               {t.exploreCta}
             </a>

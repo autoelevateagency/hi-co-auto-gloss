@@ -2,8 +2,9 @@
 
 import type { ReactElement } from "react";
 
+import { BookCallButton } from "@/components/BookCallButton/BookCallButton";
 import { useLocale } from "@/context/LocaleContext";
-import { SITE } from "@/data/site";
+import { CONTACTS } from "@/data/site";
 
 export const Book = (): ReactElement => {
   const { dictionary } = useLocale();
@@ -14,21 +15,24 @@ export const Book = (): ReactElement => {
       <span className="lab">{t.label}</span>
       <h2>{t.title}</h2>
       <p className="l">{t.copy}</p>
+
+      <div className="contacts">
+        <span className="contacts-lab">{t.contactsHeading}</span>
+        <ul className="contacts-list">
+          {CONTACTS.map((contact) => (
+            <li key={contact.phone}>
+              <a href={contact.tel}>
+                <span>{contact.name}</span>
+                <span>{contact.phone}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div className="row">
-        <a
-          className="btn p"
-          href={SITE.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t.bookCta}
-        </a>
-        <a
-          className="btn s"
-          href={SITE.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <BookCallButton label={t.bookCta} />
+        <a className="btn s" href={CONTACTS[0].tel}>
           {t.enquireCta}
         </a>
       </div>

@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactElement } from "react";
 
 import { Logo } from "@/components/Logo/Logo";
 import { useLocale } from "@/context/LocaleContext";
-import { SITE } from "@/data/site";
+import { CONTACTS, SITE } from "@/data/site";
 
 export const Footer = (): ReactElement => {
   const { dictionary } = useLocale();
@@ -35,8 +35,15 @@ export const Footer = (): ReactElement => {
         </ul>
       </div>
       <div>
-        <h4>{dictionary.footer.locationHeading}</h4>
+        <h4>{dictionary.footer.contactsHeading}</h4>
         <ul>
+          {CONTACTS.map((contact) => (
+            <li key={contact.phone}>
+              <a href={contact.tel}>
+                {contact.name} · {contact.phone}
+              </a>
+            </li>
+          ))}
           <li>
             <a
               href={SITE.instagramUrl}
@@ -47,12 +54,7 @@ export const Footer = (): ReactElement => {
             </a>
           </li>
           <li>
-            <a
-              href={SITE.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "#2679D8" }}
-            >
+            <a href={CONTACTS[0].tel} style={{ color: "#2679D8" }}>
               {dictionary.footer.bookLink}
             </a>
           </li>

@@ -16,6 +16,8 @@ type UiContextValue = {
   toggleMenu: () => void;
   isHeaderScrolled: boolean;
   setHeaderScrolled: (scrolled: boolean) => void;
+  isHeaderHidden: boolean;
+  setHeaderHidden: (hidden: boolean) => void;
   activeSection: NavItemId;
   setActiveSection: (id: NavItemId) => void;
 };
@@ -29,6 +31,7 @@ type UiProviderProps = {
 export const UiProvider = ({ children }: UiProviderProps): React.ReactElement => {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isHeaderScrolled, setHeaderScrolled] = useState(false);
+  const [isHeaderHidden, setHeaderHidden] = useState(false);
   const [activeSection, setActiveSection] = useState<NavItemId>("hero");
 
   const value = useMemo<UiContextValue>(
@@ -38,10 +41,12 @@ export const UiProvider = ({ children }: UiProviderProps): React.ReactElement =>
       toggleMenu: () => setMenuOpen((open) => !open),
       isHeaderScrolled,
       setHeaderScrolled,
+      isHeaderHidden,
+      setHeaderHidden,
       activeSection,
       setActiveSection,
     }),
-    [isMenuOpen, isHeaderScrolled, activeSection],
+    [isMenuOpen, isHeaderScrolled, isHeaderHidden, activeSection],
   );
 
   return <UiContext.Provider value={value}>{children}</UiContext.Provider>;

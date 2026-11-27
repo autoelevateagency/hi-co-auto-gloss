@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 
 import { PhotoSlot } from "@/components/PhotoSlot/PhotoSlot";
 import { useLocale } from "@/context/LocaleContext";
+import { MEDIA } from "@/data/media";
 import { SITE, WORK_TILES } from "@/data/site";
 
 export const Work = (): ReactElement => {
@@ -19,6 +20,7 @@ export const Work = (): ReactElement => {
           <PhotoSlot
             key={tile.id}
             label={t.tiles[tile.id]}
+            media={MEDIA[tile.mediaKey]}
             light
             reveal
             className={tile.id}
