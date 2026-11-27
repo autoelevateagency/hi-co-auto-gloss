@@ -1,0 +1,133 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+  height: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+  margin: 0;
+}
+
+body {
+  font: 400 16px / 1.6 var(--font-body);
+  background: var(--ob);
+  color: var(--wh);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bl);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.lab {
+  font: 500 11px / 1 var(--font-heading);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bl);
+}
+
+.sec {
+  padding: clamp(72px, 11vw, 160px) var(--pad);
+  position: relative;
+}
+
+.rv {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rv.in {
+  clip-path: inset(0);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 30px;
+  font: 800 12px / 1 var(--font-heading);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.btn.p {
+  background: var(--bl);
+  color: #fff;
+}
+
+.btn.p:hover {
+  background: #fff;
+  color: var(--ob);
+}
+
+.btn.s {
+  border: 1px solid var(--pl);
+  color: var(--wh);
+}
+
+.btn.s:hover {
+  border-color: var(--bl);
+  color: var(--bl);
+}
+
+.logo {
+  font: 800 20px / 1 var(--font-heading);
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo svg {
+  width: 30px;
+  height: 30px;
+}
+
+.logo em {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--pl);
+  letter-spacing: 0.3em;
+  font-size: 10px;
+  display: block;
+  margin-top: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rv {
+    clip-path: none;
+    transition: none;
+  }
+
+  #hero h1 span {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

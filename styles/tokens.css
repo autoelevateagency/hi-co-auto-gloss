@@ -1,0 +1,17 @@
+:root {
+  --ob: #080c12;
+  --nv: #182332;
+  --pl: #c5cbd2;
+  --bl: #2679d8;
+  --po: #f0f2f4;
+  --wh: #fff;
+  --ti: #747f8c;
+  --font-heading: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(20px, 5vw, 72px);
+  --mobile-max: 860px;
+  box-sizing: border-box;
+  color-scheme: dark light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

@@ -1,0 +1,51 @@
+.ph {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    115deg,
+    #0d141d 0%,
+    #26384d 38%,
+    #0b1119 52%,
+    #1c2b3d 100%
+  );
+  background-size: cover;
+  background-position: center;
+}
+
+.ph::before {
+  content: "";
+  position: absolute;
+  inset: -20% -40%;
+  background: linear-gradient(
+    100deg,
+    transparent 42%,
+    rgba(197, 203, 210, 0.16) 50%,
+    transparent 58%
+  );
+  transform: rotate(-8deg);
+}
+
+.ph.has::before,
+.ph.has::after {
+  display: none;
+}
+
+.ph::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font: 500 10px / 1 var(--font-heading);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pl);
+  opacity: 0.7;
+}
+
+.ph.lt {
+  background: linear-gradient(115deg, #dfe3e7, #c5cbd2 45%, #e9ecef 60%, #b9c1ca);
+}
+
+.ph.lt::after {
+  color: var(--nv);
+}
